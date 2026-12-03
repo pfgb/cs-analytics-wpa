@@ -49,8 +49,6 @@ def calculate_match_wpa(
 
     df = df.sort("tick")
 
-    print(df.columns)
-    print(econ_df.columns)
 
     df = df.join(econ_df.select("round_num", "round_start_prob"), on="round_num", how="left").with_columns(
         pl.col("round_start_prob").fill_null(0.50)
